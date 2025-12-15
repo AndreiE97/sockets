@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive WebSocket Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌐 Interactive WebSocket Page</h1>
+            <div class="status">
+                <span id="connectionStatus" class="status-indicator">Connecting...</span>
+                <span id="userInfo"></span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="canvas-container">
+                <canvas id="interactiveCanvas"></canvas>
+                <div class="instructions">
+                    <p>👆 Click anywhere on the canvas</p>
+                    <p>🖱️ Move your mouse to see your cursor</p>
+                    <p>💬 Send messages below</p>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="chat-section">
+                    <h2>💬 Chat</h2>
+                    <div id="chatMessages" class="chat-messages"></div>
+                    <div class="chat-input-container">
+                        <input type="text" id="messageInput" placeholder="Type a message..." maxlength="200">
+                        <button id="sendButton">Send</button>
+                    </div>
+                </div>
+
+                <div class="users-section">
+                    <h2>👥 Online Users</h2>
+                    <div id="usersList" class="users-list">
+                        <p class="no-users">No other users online</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
